@@ -9,6 +9,9 @@
 size = Vector3(1.7236328, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8r6n6"]
+albedo_color = Color(0.9782316, 0.88738763, 0.742678, 1)
+metallic_specular = 0.42
+roughness = 0.67
 
 [node name="Root" type="Node3D" unique_id=1904587003]
 
@@ -19,17 +22,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4568267, 0)
 shape = SubResource("WorldBoundaryShape3D_a0ttg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=756397662]
-transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.75214624, -0.9444566, -37.0055)
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.76779795, -1.0158954, -36.99096)
 mesh = SubResource("BoxMesh_dnwta")
 surface_material_override/0 = SubResource("StandardMaterial3D_8r6n6")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=479729199]
-transform = Transform3D(0.99860495, -0.010792217, 0.051687676, -0.0024829984, 0.96820897, 0.2501304, -0.052743927, -0.24990977, 0.9668315, 1.0341455, 8.302948, 19.23789)
-fov = 35.142235
+transform = Transform3D(0.99968916, -0.016810192, 0.01841424, 0.016300006, 0.9994886, 0.027513929, -0.018867362, -0.02720521, 0.99945194, 1.0341455, 3.700944, 17.35339)
+fov = 70.89659
 script = ExtResource("1_lnu2h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1382562272]
-transform = Transform3D(1, 0, 0, 0, 0.83459485, 0.5508642, 0, -0.5508642, 0.83459485, 2.4094992, 11.34454, 11.46589)
+transform = Transform3D(-0.7190664, 0.6546348, -0.23323154, -0.66453105, -0.5495246, 0.50638074, 0.20332792, 0.5191109, 0.83016974, -8.71258, 8.382873, 11.480125)
 
 [node name="Block" parent="." unique_id=902824112 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42469358, 0.15673828, 1.0350285)

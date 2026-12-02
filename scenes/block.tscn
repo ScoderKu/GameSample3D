@@ -3,7 +3,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_a0ttg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwrxv"]
-albedo_color = Color(0.5871082, 0.46005207, 0.95302945, 1)
+transparency = 1
+albedo_color = Color(1, 0.81963253, 0.7124399, 1)
 metallic = 0.82
 metallic_specular = 0.21
 metallic_texture_channel = 1
