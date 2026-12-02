@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://02uiqp1atn6p"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0ttg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwrxv"]
+albedo_color = Color(0.48807114, 0.060822673, 0.088295214, 1)
+metallic = 0.11
+metallic_specular = 0.82
+metallic_texture_channel = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0ttg"]
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=902824112]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=76031724]
+mesh = SubResource("BoxMesh_a0ttg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uwrxv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1870064605]
+shape = SubResource("BoxShape3D_a0ttg")
