@@ -8,6 +8,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_dnwta"]
 size = Vector3(1.7236328, 1, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8r6n6"]
+
 [node name="Root" type="Node3D" unique_id=1904587003]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1262921264]
@@ -17,12 +19,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4568267, 0)
 shape = SubResource("WorldBoundaryShape3D_a0ttg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=756397662]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, -0.75214624, -0.9444566, 0)
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.75214624, -0.9444566, -37.0055)
 mesh = SubResource("BoxMesh_dnwta")
+surface_material_override/0 = SubResource("StandardMaterial3D_8r6n6")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=479729199]
-transform = Transform3D(0.99900734, 0.020334436, 0.039632946, -0.037362777, 0.8669609, 0.4969737, -0.024254533, -0.4979612, 0.8668601, 1.2572719, 11.014409, 19.23789)
-fov = 46.510796
+transform = Transform3D(0.99860495, -0.010792217, 0.051687676, -0.0024829984, 0.96820897, 0.2501304, -0.052743927, -0.24990977, 0.9668315, 1.0341455, 8.302948, 19.23789)
+fov = 35.142235
 script = ExtResource("1_lnu2h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1382562272]
