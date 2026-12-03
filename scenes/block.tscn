@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://02uiqp1atn6p"]
 
+[ext_resource type="Script" uid="uid://urgey241mi5o" path="res://scripts/block.gd" id="1_8r6n6"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_a0ttg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwrxv"]
@@ -13,6 +15,7 @@ roughness = 0.43
 [sub_resource type="BoxShape3D" id="BoxShape3D_a0ttg"]
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=902824112]
+script = ExtResource("1_8r6n6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=76031724]
 mesh = SubResource("BoxMesh_a0ttg")

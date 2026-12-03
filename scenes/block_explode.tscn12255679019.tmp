@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d4kc4gry21fx"]
+
+[ext_resource type="PackedScene" uid="uid://02uiqp1atn6p" path="res://scenes/block.tscn" id="1_ak8rc"]
+[ext_resource type="Script" uid="uid://bcksyw8jr5gcm" path="res://scripts/block_explode.gd" id="2_qc2tf"]
+
+[node name="BlockExplode" unique_id=902824112 instance=ExtResource("1_ak8rc")]
+script = ExtResource("2_qc2tf")
+fail_tilt_deg = 45.0
+is_explosive = false
+explosion_scene = null
+explosion_radius = 5.0
+explosion_force = 15.0

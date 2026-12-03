@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://yicge48108e0"]
 
+[ext_resource type="Script" uid="uid://d1beq52whxn1v" path="res://scripts/game_manager.gd" id="1_lbhrr"]
 [ext_resource type="Script" uid="uid://dngf0f3d0e1jm" path="res://scenes/camera_3d.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://02uiqp1atn6p" path="res://scenes/block.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://jlocmvk4gr47" path="res://scenes/block_2.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://bejvjf00r1wbs" path="res://scripts/gpu_particles_3d.gd" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://d4kc4gry21fx" path="res://scenes/block_explode.tscn" id="6_p57ef"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_a0ttg"]
 
@@ -13,20 +17,34 @@ albedo_color = Color(0.9782316, 0.88738763, 0.742678, 1)
 metallic_specular = 0.42
 roughness = 0.67
 
+[sub_resource type="GDScript" id="GDScript_lbhrr"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dnwta"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h60ox"]
+
+[sub_resource type="Skin" id="Skin_f8t6r"]
+
 [node name="Root" type="Node3D" unique_id=1904587003]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1262921264]
+[node name="GameManager" type="Node" parent="." unique_id=1700727435]
+script = ExtResource("1_lbhrr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=718117036]
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1262921264]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=718117036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4568267, 0)
 shape = SubResource("WorldBoundaryShape3D_a0ttg")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=756397662]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=756397662]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.76779795, -1.0158954, -36.99096)
 mesh = SubResource("BoxMesh_dnwta")
 surface_material_override/0 = SubResource("StandardMaterial3D_8r6n6")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=479729199]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=892045484]
+transform = Transform3D(1, 0, 0, 0, 0.9999841, 0.0056382674, 0, -0.0056382674, 0.9999841, 0, 1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=479729199]
 transform = Transform3D(0.99968916, -0.016810186, 0.018414266, 0.016300006, 0.9994886, 0.027513914, -0.018867362, -0.02720521, 0.9994518, 1.0341455, 3.3782163, 15.239395)
 fov = 71.79958
 script = ExtResource("1_lnu2h")
@@ -35,6 +53,7 @@ script = ExtResource("1_lnu2h")
 transform = Transform3D(-0.7190664, 0.6546348, -0.23323154, -0.66453105, -0.5495246, 0.50638074, 0.20332792, 0.5191109, 0.83016974, -8.71258, 8.382873, 11.480125)
 
 [node name="BlockGroup" type="Node" parent="." unique_id=658036731]
+script = SubResource("GDScript_lbhrr")
 
 [node name="Block" parent="BlockGroup" unique_id=902824112 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42469358, 0.15673828, 1.0350285)
@@ -200,3 +219,87 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.417101, 0.11549759, -1.109
 
 [node name="Block48" parent="BlockGroup" unique_id=1206097939 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10748863, 0.11549759, -0.037219763)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1207343857]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1843705308]
+unique_name_in_owner = true
+offset_right = 505.0
+offset_bottom = 283.0
+theme_override_font_sizes/font_size = 25
+text = "Score: 0"
+
+[node name="ProjectileLabel" type="Label" parent="CanvasLayer" unique_id=1645030602]
+unique_name_in_owner = true
+offset_left = 174.0
+offset_top = 2.0
+offset_right = 628.0
+offset_bottom = 357.0
+theme_override_font_sizes/font_size = 25
+text = "Projectile: 0"
+
+[node name="BlockG2" type="Node" parent="." unique_id=1828994170]
+
+[node name="Block2" parent="BlockG2" unique_id=1501253537 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.014581, 0.6652608, 1.1960669)
+
+[node name="Block3" parent="BlockG2" unique_id=139702395 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.014581, 0.6652608, 1.1960669)
+
+[node name="Block4" parent="BlockG2" unique_id=1993863695 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0145807, 0.6652608, 1.1960669)
+
+[node name="Block17" parent="BlockG2" unique_id=1950886385 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.014581, -0.3347392, 1.1960669)
+
+[node name="Block18" parent="BlockG2" unique_id=1280774610 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.014581, -0.3347392, 1.1960669)
+
+[node name="Block19" parent="BlockG2" unique_id=11245297 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0145807, -0.3347392, 1.1960669)
+
+[node name="Block5" parent="BlockG2" unique_id=47560964 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.014581, 1.6652608, 1.1960669)
+
+[node name="Block6" parent="BlockG2" unique_id=1811734543 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.014581, 1.6652608, 1.1960669)
+
+[node name="Block7" parent="BlockG2" unique_id=1743046630 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0145807, 1.6652608, 1.1960669)
+
+[node name="Block8" parent="BlockG2" unique_id=1486640613 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.014581, 2.6652608, 1.1960669)
+
+[node name="Block9" parent="BlockG2" unique_id=337409523 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.014581, 2.6652608, 1.1960669)
+
+[node name="Block10" parent="BlockG2" unique_id=1140757848 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0145807, 2.6652608, 1.1960669)
+
+[node name="Block11" parent="BlockG2" unique_id=1711760375 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.014581, 3.6652608, 1.1960669)
+
+[node name="Block12" parent="BlockG2" unique_id=1110082729 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.014581, 3.6652608, 1.1960669)
+
+[node name="Block13" parent="BlockG2" unique_id=1420677863 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0145807, 3.6652608, 1.1960669)
+
+[node name="Block14" parent="BlockG2" unique_id=1290458842 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.014581, 4.665261, 1.1960669)
+
+[node name="Block15" parent="BlockG2" unique_id=2076728576 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.014581, 4.665261, 1.1960669)
+
+[node name="Block16" parent="BlockG2" unique_id=1899249037 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0145807, 4.665261, 1.1960669)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=505657873]
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_dnwta")
+draw_pass_1 = SubResource("BoxMesh_h60ox")
+draw_skin = SubResource("Skin_f8t6r")
+script = ExtResource("5_iywne")
+
+[node name="BlockExplode" parent="." unique_id=357556834 instance=ExtResource("6_p57ef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.013485, 0.04317379, 3.5938644)

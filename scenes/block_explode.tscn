@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d4kc4gry21fx"]
+
+[ext_resource type="PackedScene" uid="uid://02uiqp1atn6p" path="res://scenes/block.tscn" id="1_ak8rc"]
+[ext_resource type="Script" uid="uid://bcksyw8jr5gcm" path="res://scripts/block_explode.gd" id="2_qc2tf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qc2tf"]
+transparency = 1
+albedo_color = Color(1, 0.40018785, 0.7125027, 1)
+metallic = 0.82
+metallic_specular = 0.21
+metallic_texture_channel = 1
+roughness = 0.43
+
+[node name="BlockExplode" unique_id=902824112 instance=ExtResource("1_ak8rc")]
+script = ExtResource("2_qc2tf")
+fail_tilt_deg = 45.0
+is_explosive = true
+explosion_scene = null
+explosion_radius = 5.0
+explosion_force = 15.0
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=76031724]
+surface_material_override/0 = SubResource("StandardMaterial3D_qc2tf")

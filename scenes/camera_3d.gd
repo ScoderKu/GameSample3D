@@ -1,11 +1,13 @@
 extends Camera3D
 
 var projectile = preload("res://scenes/projectile.tscn")
+const max_projectile = 10
+var current_projectile = max_projectile
+@onready var projectile_label: Label = %ProjectileLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	projectile_label.text = "Projectile: " + str(max_projectile)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -14,6 +16,13 @@ func _process(_delta: float) -> void:
 		fire()
 
 func fire():
+	#early out if there is no projectile left
+	if current_projectile <= 0:
+		return
+		
+	current_projectile -= 1
+	projectile_label.text = "Projectile: " + str(current_projectile)
+	
 	#instantiate projectile
 	var p = projectile.instantiate()
 	
@@ -28,3 +37,30 @@ func fire():
 	const force = 60
 
 	p.apply_central_impulse(direction * force)
+
+@export var rotation_speed := 0.01
+var pitch := 0.0
+@export var min_pitch := -80.0
+@export var max_pitch := 80.0
+@export var zoom_speed := 1.0
+@export var zoom_max := 80.0
+@export var zoom_min := -80.0
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.is_action_pressed("camera_rotate"):
+		var camera_pivot = get_parent()
+		
+		#horizontal rotation
+		var rotation_x = -event.relative.x * rotation_speed
+		camera_pivot.rotate_y(rotation_x)
+		
+		#vertical rotation
+		pitch -= event.relative.y * rotation_speed
+		pitch = clamp(pitch,deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+		camera_pivot.rotation.x = pitch
+
+	elif event.is_action_pressed("camera_zoom"): zoom(-zoom_speed)
+	elif event.is_action_pressed("cam_zoom_out"): zoom(zoom_speed)
+	
+func zoom(amount:float):
+	position.z = clamp(position.z + amount, zoom_min, zoom_max)
