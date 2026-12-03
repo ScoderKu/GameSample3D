@@ -8,7 +8,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("fire"):
 		print("fire")
 		fire()
@@ -25,8 +25,6 @@ func fire():
 	
 	var mousepos = get_viewport().get_mouse_position()
 	var direction = project_ray_normal(mousepos)
-	
-	#var direction = -global_transform.basis.z.normalized()
-	const force = 50
+	const force = 60
 
 	p.apply_central_impulse(direction * force)
