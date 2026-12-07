@@ -1,7 +1,7 @@
 extends GPUParticles3D
 
 func _ready() -> void:
+	one_shot = true
 	emitting = true
-	# Đợi hiệu ứng chạy xong rồi tự xóa node khỏi game
 	await finished
 	queue_free()

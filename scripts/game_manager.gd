@@ -1,37 +1,88 @@
 extends Node
+class_name GameManager
 
-@export var win_treshold = 0.5
+@export var win_threshold := 0.6
+@export var settle_time_to_lose := 0.75
+@export var max_last_shot_wait := 5.0
 
-var victory_reached = false
+enum State { PLAYING, WON, LOST }
+
+var state: State = State.PLAYING
+var out_of_ammo := false
+var out_of_ammo_elapsed := 0.0
+var settled_elapsed := 0.0
+
 @onready var score_label: Label = %ScoreLabel
+@onready var victory: Label = %Victory
+@onready var end_game_container: CenterContainer = %EndGameContainer
+@onready var restart_button: Button = %RestartButton
+@onready var block_fallen: Label = %BlockFallen
+@onready var block: Label = %Block
 
 func _ready() -> void:
-	victory_reached = false
+	state = State.PLAYING
+	out_of_ammo = false
+	out_of_ammo_elapsed = 0.0
+	settled_elapsed = 0.0
 	score_label.text = "Score: 0"
-	
-func _physics_process(_delta: float) -> void:
-	if victory_reached:
-			return
-			
-	var blocks = get_tree().get_nodes_in_group("BlockGroup")
-	var num_blocks_fallen: float = 0
-	var total_block_amount: float = blocks.size()
-	if total_block_amount == 0:
+	block.text = "Remaining Block: 0"
+	victory.text = ""
+	end_game_container.hide()
+	restart_button.pressed.connect(_on_restart_button_pressed)
+
+func is_playing() -> bool:
+	return state == State.PLAYING
+
+func begin_out_of_ammo_wait() -> void:
+	if is_playing():
+		out_of_ammo = true
+
+func finish_game(won: bool) -> void:
+	if not is_playing():
 		return
-	var current_score: int = -70
-	
-	for b in blocks:
-		if b.has_fallen():
+
+	state = State.WON if won else State.LOST
+	victory.text = "VICTORY" if won else "YOU LOSE"
+	end_game_container.show()
+	print(victory.text)
+
+func _on_restart_button_pressed() -> void:
+	get_tree().reload_current_scene()
+
+func _physics_process(delta: float) -> void:
+	if not is_playing():
+		return
+
+	var blocks = get_tree().get_nodes_in_group("BlockGroup")
+	var num_blocks_fallen := 0
+	var current_score := 0
+
+	for block in blocks:
+		if block.has_fallen():
 			num_blocks_fallen += 1
-			current_score += b.score 
-			
+			current_score += block.score
+
 	score_label.text = "Score: " + str(current_score)
-			
-	if num_blocks_fallen / total_block_amount > win_treshold:
-		victory_reached = true
-		print("VICTORY")
-		
-func _process(_delta: float) -> void:
-	pass
-	#if Input
-	
+	block_fallen.text = "Fallen Block: " + str(num_blocks_fallen)
+	block.text = "Rem. Block: " + str(blocks.size() - num_blocks_fallen)
+
+	if not blocks.is_empty() and float(num_blocks_fallen) / blocks.size() >= win_threshold:
+		finish_game(true)
+		return
+
+	if out_of_ammo:
+		out_of_ammo_elapsed += delta
+		if _all_physics_settled():
+			settled_elapsed += delta
+		else:
+			settled_elapsed = 0.0
+
+		if settled_elapsed >= settle_time_to_lose or out_of_ammo_elapsed >= max_last_shot_wait:
+			finish_game(false)
+
+func _all_physics_settled() -> bool:
+	for group_name in ["BlockGroup", "ProjectileGroup"]:
+		for body in get_tree().get_nodes_in_group(group_name):
+			if body is RigidBody3D and not body.sleeping:
+				return false
+	return true

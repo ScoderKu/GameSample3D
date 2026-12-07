@@ -15,6 +15,7 @@ roughness = 0.4
 radius = 0.74324894
 
 [node name="RigidBody3D" unique_id=902824112 instance=ExtResource("1_c8fcr")]
+counts_as_block = false
 
 [node name="MeshInstance3D" parent="." index="0" unique_id=76031724]
 mesh = SubResource("SphereMesh_q3m7n")
