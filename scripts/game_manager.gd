@@ -57,10 +57,10 @@ func _physics_process(delta: float) -> void:
 	var num_blocks_fallen := 0
 	var current_score := 0
 
-	for block in blocks:
-		if block.has_fallen():
+	for cur_block in blocks:
+		if cur_block.has_fallen():
 			num_blocks_fallen += 1
-			current_score += block.score
+			current_score += cur_block.score
 
 	score_label.text = "Score: " + str(current_score)
 	block_fallen.text = "Fallen Block: " + str(num_blocks_fallen)

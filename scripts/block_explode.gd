@@ -5,10 +5,10 @@ extends RigidBody3D
 @export var fail_tilt_deg := 45.0
 @export var score := 10
 
-@export var is_explosive := false             # Tích chọn ở Inspector nếu đây là block bom
-@export var explosion_scene: PackedScene      # Kéo thả file ExplosionEffect.tscn vào đây
-@export var explosion_radius := 10      # Bán kính vụ nổ (mét)
-@export var explosion_force := 25         # Lực hất văng các block xung quanh
+@export var is_explosive := false             
+@export var explosion_scene: PackedScene = preload("res://scenes/explosion_effect.tscn")
+@export var explosion_radius := 10    
+@export var explosion_force := 25   
 
 var original_pos: Vector3
 var original_up: Vector3

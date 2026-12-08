@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://87tls20n1uxg"]
+
+[ext_resource type="Script" uid="uid://dcj4jcsdhva55" path="res://scripts/gpu_particles_3d.gd" id="1_7i385"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7i385"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -3, 0)
+linear_accel_min = 4.1699977
+linear_accel_max = 8.329998
+radial_accel_min = 4.1699977
+radial_accel_max = 10.419997
+scale_min = 0.099999994
+scale_max = 0.7
+color = Color(0.9875279, 0.6694966, 0.44612187, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gee14"]
+albedo_color = Color(0.9999998, 0.13776284, 0.046634763, 1)
+metallic = 0.14
+metallic_specular = 0.82
+emission_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_gee14"]
+material = SubResource("StandardMaterial3D_gee14")
+radius = 2.0
+height = 4.0
+radial_segments = 128
+rings = 64
+
+[sub_resource type="Skin" id="Skin_f8t6r"]
+
+[node name="ExplosionEffect" type="GPUParticles3D" unique_id=129492642]
+emitting = false
+amount = 100
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_7i385")
+draw_pass_1 = SubResource("SphereMesh_gee14")
+draw_skin = SubResource("Skin_f8t6r")
+script = ExtResource("1_7i385")

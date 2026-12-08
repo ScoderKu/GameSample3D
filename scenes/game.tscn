@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dngf0f3d0e1jm" path="res://scenes/camera_3d.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://02uiqp1atn6p" path="res://scenes/block.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://jlocmvk4gr47" path="res://scenes/block_2.tscn" id="4_lbhrr"]
-[ext_resource type="Script" uid="uid://dcj4jcsdhva55" path="res://scripts/gpu_particles_3d.gd" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://87tls20n1uxg" path="res://scenes/explosion_effect.tscn" id="6_gee14"]
 [ext_resource type="PackedScene" uid="uid://d4kc4gry21fx" path="res://scenes/block_explode.tscn" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://wmjrcoxwd0qd" path="res://scenes/block_3.tscn" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://b4u8jr8llyk4n" path="res://scenes/block_4.tscn" id="8_gee14"]
@@ -19,11 +19,22 @@ albedo_color = Color(0.9782316, 0.88738763, 0.742678, 1)
 metallic_specular = 0.42
 roughness = 0.67
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dnwta"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0gbiy"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -3, 0)
+scale_min = 0.099999994
+scale_max = 0.35
 
-[sub_resource type="BoxMesh" id="BoxMesh_h60ox"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eulpu"]
+albedo_color = Color(0.9725272, 0.34052408, 0.083757736, 1)
+metallic = 0.14
+emission_enabled = true
 
-[sub_resource type="Skin" id="Skin_f8t6r"]
+[sub_resource type="SphereMesh" id="SphereMesh_fewnv"]
+material = SubResource("StandardMaterial3D_eulpu")
 
 [node name="Root" type="Node3D" unique_id=1904587003]
 
@@ -2724,13 +2735,11 @@ transform = Transform3D(0.75733, 0, -0.65303236, 0, 1, 0, 0.65303236, 0, 0.75733
 [node name="Block38" parent="Block3" unique_id=1268121957 instance=ExtResource("7_u5sy4")]
 transform = Transform3D(0.75733, 0, -0.65303236, 0, 1, 0, 0.65303236, 0, 0.75733, -1.2165294, 10.237667, -3.6799068)
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=505657873]
+[node name="ExplosionEffect" parent="." unique_id=129492642 instance=ExtResource("6_gee14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052581787, -0.4982481, -1.4602966)
 visible = false
-amount = 10
-process_material = SubResource("ParticleProcessMaterial_dnwta")
-draw_pass_1 = SubResource("BoxMesh_h60ox")
-draw_skin = SubResource("Skin_f8t6r")
-script = ExtResource("5_iywne")
+process_material = SubResource("ParticleProcessMaterial_0gbiy")
+draw_pass_1 = SubResource("SphereMesh_fewnv")
 
 [node name="BlockEXplode" type="Node" parent="." unique_id=365363301]
 
@@ -2738,6 +2747,7 @@ script = ExtResource("5_iywne")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53759766, 3.9756374, -1.0636153)
 fail_slide = 1.5
 score = 10
+explosion_scene = ExtResource("6_gee14")
 explosion_radius = 10
 explosion_force = 25
 
@@ -2745,6 +2755,7 @@ explosion_force = 25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013590097, 4.0442963, -5.50082)
 fail_slide = 1.5
 score = 10
+explosion_scene = ExtResource("6_gee14")
 explosion_radius = 10
 explosion_force = 25
 
