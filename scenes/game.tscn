@@ -19,29 +19,13 @@ albedo_color = Color(0.9782316, 0.88738763, 0.742678, 1)
 metallic_specular = 0.42
 roughness = 0.67
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0gbiy"]
-direction = Vector3(0, 1, 0)
-spread = 180.0
-initial_velocity_min = 4.0
-initial_velocity_max = 9.0
-gravity = Vector3(0, -3, 0)
-scale_min = 0.099999994
-scale_max = 0.35
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eulpu"]
-albedo_color = Color(0.9725272, 0.34052408, 0.083757736, 1)
-metallic = 0.14
-emission_enabled = true
-
-[sub_resource type="SphereMesh" id="SphereMesh_fewnv"]
-material = SubResource("StandardMaterial3D_eulpu")
-
 [node name="Root" type="Node3D" unique_id=1904587003]
 
 [node name="GameManager" type="Node" parent="." unique_id=1700727435]
 script = ExtResource("1_lbhrr")
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1262921264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29.304415)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=718117036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4568267, 0)
@@ -112,6 +96,15 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="StarAssessment" type="Label" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=647972173]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9647059, 0.9529412, 0.007843138, 1)
+theme_override_colors/font_shadow_color = Color(0.4932977, 0.96388763, 0.88040364, 1)
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Victory" type="Label" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=110239254]
 unique_name_in_owner = true
 layout_mode = 2
@@ -124,6 +117,46 @@ custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Reset Game"
+
+[node name="Timer" type="Label" parent="CanvasLayer" unique_id=1942172505]
+unique_name_in_owner = true
+offset_left = 417.0
+offset_right = 554.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 25
+text = "Time: 00"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Timer" unique_id=1096605259]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="Crosshair" type="Label" parent="CanvasLayer" unique_id=684955169]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3214916, 0.99005824, 0.91849154, 1)
+theme_override_font_sizes/font_size = 30
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ForceLevel" type="Label" parent="CanvasLayer" unique_id=1518399539]
+unique_name_in_owner = true
+offset_left = 574.0
+offset_right = 767.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.017013451, 0.63671035, 0.7109617, 1)
+text = "Force Level: 100"
 
 [node name="BlockGroup" type="Node" parent="." unique_id=658036731]
 
@@ -2734,12 +2767,6 @@ transform = Transform3D(0.75733, 0, -0.65303236, 0, 1, 0, 0.65303236, 0, 0.75733
 
 [node name="Block38" parent="Block3" unique_id=1268121957 instance=ExtResource("7_u5sy4")]
 transform = Transform3D(0.75733, 0, -0.65303236, 0, 1, 0, 0.65303236, 0, 0.75733, -1.2165294, 10.237667, -3.6799068)
-
-[node name="ExplosionEffect" parent="." unique_id=129492642 instance=ExtResource("6_gee14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052581787, -0.4982481, -1.4602966)
-visible = false
-process_material = SubResource("ParticleProcessMaterial_0gbiy")
-draw_pass_1 = SubResource("SphereMesh_fewnv")
 
 [node name="BlockEXplode" type="Node" parent="." unique_id=365363301]
 

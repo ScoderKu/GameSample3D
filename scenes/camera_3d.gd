@@ -5,11 +5,16 @@ const max_projectile = 10
 var current_projectile = max_projectile
 @onready var projectile_label: Label = %ProjectileLabel
 @onready var game_manager: GameManager = get_node("../../GameManager")
+@onready var force_label: Label = %ForceLevel
+
+@export var mouse_sensitivity: float = 0.002
+var force_level: int = 100
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	projectile_label.text = "Projectile: " + str(max_projectile)
-
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if not game_manager.is_playing():
@@ -20,7 +25,7 @@ func _process(_delta: float) -> void:
 		fire()
 
 func fire():
-	if not game_manager.is_playing() or current_projectile <= 0:
+	if not game_manager.is_playing() or current_projectile <= 0 or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 
 	var p := projectile.instantiate() as RigidBody3D
@@ -38,13 +43,13 @@ func fire():
 	get_tree().current_scene.add_child(p)
 	
 	#spawn from "gun" position (cam)
-	p.global_position = global_position + Vector3(0 ,1 ,0)
+	p.global_position = global_position + Vector3(0 ,0.75 ,0)
 	
-	var mousepos = get_viewport().get_mouse_position()
-	var direction = project_ray_normal(mousepos)
-	const force = 100
-
-	p.apply_central_impulse(direction * force)
+	var center := get_viewport().get_visible_rect().size / 2.0
+	var direction := project_ray_normal(center)
+	
+	p.apply_central_impulse(direction * force_level)
+	
 	if current_projectile == 0:
 		game_manager.begin_out_of_ammo_wait()
 
@@ -55,22 +60,48 @@ var pitch := 0.0
 @export var zoom_speed := 1.0
 @export var zoom_max := 80.0
 @export var zoom_min := 5.0
+@onready var timer: Timer = $"../../CanvasLayer/Timer/Timer"
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.is_action_pressed("camera_rotate"):
-		var camera_pivot = get_parent()
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		timer.paused = true
 		
-		#horizontal rotation
-		var rotation_x = -event.relative.x * rotation_speed
-		camera_pivot.rotate_y(rotation_x)
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			timer.paused = false
 		
-		#vertical rotation
-		pitch -= event.relative.y * rotation_speed
-		pitch = clamp(pitch,deg_to_rad(min_pitch), deg_to_rad(max_pitch))
-		camera_pivot.rotation.x = pitch
+		if event.pressed:
+			if event.is_action_pressed("force_up"):
+				force_level = clamp(force_level + 25, 50, 150)
+				print("Force level: " + str(force_level))
+					
+			if event.is_action_pressed("force_down"):
+				force_level = clamp(force_level - 25, 50, 150)
+				print("Force level: " + str(force_level))
+				
+			force_label.text = "Force Level: " + str(force_level)
+				
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseMotion:
+			rotate_y(-event.relative.x * mouse_sensitivity)
+			rotate_x(-event.relative.y * mouse_sensitivity)
+				
+			if Input.is_action_pressed("camera_rotate"):
+				var camera_pivot = get_parent()
+		
+				#horizontal rotation
+				var rotation_x = -event.relative.x * rotation_speed
+				camera_pivot.rotate_y(rotation_x)
+		
+				#vertical rotation
+				pitch -= event.relative.y * rotation_speed
+				pitch = clamp(pitch,deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+				camera_pivot.rotation.x = pitch
 
-	elif event.is_action_pressed("camera_zoom"): zoom(-zoom_speed)
-	elif event.is_action_pressed("cam_zoom_out"): zoom(zoom_speed)
+		elif event.is_action_pressed("camera_zoom"): zoom(-zoom_speed)
+		elif event.is_action_pressed("cam_zoom_out"): zoom(zoom_speed)
 	
 func zoom(amount:float):
 	position.z = clamp(position.z + amount, zoom_min, zoom_max)
