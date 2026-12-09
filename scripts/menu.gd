@@ -58,10 +58,9 @@ func _refresh_scores() -> void:
 	var lines := PackedStringArray()
 	for index in range(scores.size()):
 		var entry: Dictionary = scores[index]
-		lines.append("%d. %s - %s | %.1f s | %d projectiles | %s" % [
+		lines.append("%d. %s | %.1f s | %d projectiles | %s" % [
 			index + 1,
 			entry["name"],
-			entry["difficulty"],
 			float(entry["completion_time_seconds"]),
 			int(entry["projectiles_used"]),
 			("* ").repeat(int(entry["stars"])).strip_edges()
