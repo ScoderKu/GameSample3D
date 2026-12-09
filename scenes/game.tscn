@@ -19,6 +19,15 @@ albedo_color = Color(0.9782316, 0.88738763, 0.742678, 1)
 metallic_specular = 0.42
 roughness = 0.67
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ca42v"]
+
+[sub_resource type="Sky" id="Sky_0tnpc"]
+sky_material = SubResource("ShaderMaterial_ca42v")
+
+[sub_resource type="Environment" id="Environment_a0ttg"]
+background_mode = 2
+sky = SubResource("Sky_0tnpc")
+
 [node name="Root" type="Node3D" unique_id=1904587003]
 
 [node name="GameManager" type="Node" parent="." unique_id=1700727435]
@@ -45,7 +54,14 @@ fov = 59.062492
 script = ExtResource("1_lnu2h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1382562272]
-transform = Transform3D(-0.586384, 0.788732, -0.18454158, -0.7283995, -0.41375372, 0.54611534, 0.35438395, 0.45465335, 0.8171306, -3.053812, 17.955688, 15.579929)
+transform = Transform3D(-0.586384, 0.78873205, -0.1845416, -0.7283995, -0.41375372, 0.54611546, 0.35438395, 0.45465338, 0.81713057, -7.6321154, 16.259098, 15.579929)
+shadow_enabled = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=360897152]
+transform = Transform3D(0.6030589, -0.53790784, 0.58904606, 0.020418234, -0.7277826, -0.68550396, 0.79743534, 0.42542642, -0.4279126, 20.715582, 22.080536, -27.358124)
+light_color = Color(0.9911991, 0.98012763, 0.64785695, 1)
+light_energy = 0.3
+sky_mode = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1207343857]
 
@@ -99,7 +115,7 @@ theme_override_constants/separation = 16
 [node name="StarAssessment" type="Label" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=647972173]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9647059, 0.9529412, 0.007843138, 1)
+theme_override_colors/font_color = Color(0.96489865, 0.1680183, 0.012920001, 1)
 theme_override_colors/font_shadow_color = Color(0.4932977, 0.96388763, 0.88040364, 1)
 theme_override_font_sizes/font_size = 50
 horizontal_alignment = 1
@@ -108,15 +124,40 @@ vertical_alignment = 1
 [node name="Victory" type="Label" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=110239254]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.94100165, 0.19641912, 0.15594886, 0.892)
 theme_override_font_sizes/font_size = 50
 horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=869903931]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 60)
+custom_minimum_size = Vector2(280, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "Reset Game"
+text = "Play Again"
+
+[node name="SaveName" type="LineEdit" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=1250752739]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 42)
+layout_mode = 2
+placeholder_text = "Name for the high score"
+max_length = 24
+
+[node name="SaveScoreButton" type="Button" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=312631764]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+text = "Save Score"
+
+[node name="SaveStatus" type="Label" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=1397933894]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/EndGameContainer/EndGamePanel" unique_id=2052027090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+text = "Main Menu"
 
 [node name="Timer" type="Label" parent="CanvasLayer" unique_id=1942172505]
 unique_name_in_owner = true
@@ -129,7 +170,6 @@ text = "Time: 00"
 [node name="Timer" type="Timer" parent="CanvasLayer/Timer" unique_id=1096605259]
 wait_time = 60.0
 one_shot = true
-autostart = true
 
 [node name="Crosshair" type="Label" parent="CanvasLayer" unique_id=684955169]
 unique_name_in_owner = true
@@ -152,11 +192,56 @@ vertical_alignment = 1
 
 [node name="ForceLevel" type="Label" parent="CanvasLayer" unique_id=1518399539]
 unique_name_in_owner = true
-offset_left = 574.0
-offset_right = 767.0
-offset_bottom = 23.0
+offset_left = 772.0
+offset_right = 965.0
+offset_bottom = 26.0
 theme_override_colors/font_color = Color(0.017013451, 0.63671035, 0.7109617, 1)
+theme_override_font_sizes/font_size = 18
 text = "Force Level: 100"
+
+[node name="ESC" type="Label" parent="CanvasLayer" unique_id=1250733570]
+unique_name_in_owner = true
+offset_left = 958.0
+offset_right = 1151.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.9237119, 0.9883788, 0.99983436, 1)
+theme_override_font_sizes/font_size = 18
+text = "\"ESC\" to Pause Game"
+horizontal_alignment = 2
+
+[node name="PauseContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1388022150]
+unique_name_in_owner = true
+offset_left = 431.0
+offset_top = 95.0
+offset_right = 726.0
+offset_bottom = 283.0
+
+[node name="Pause" type="Label" parent="CanvasLayer/PauseContainer" unique_id=426465740]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSED
+Right Click\" to resume
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="Button" parent="CanvasLayer/PauseContainer" unique_id=1619020621]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+text = "Restart"
+
+[node name="MainMenu2" type="Button" parent="CanvasLayer/PauseContainer" unique_id=257551789]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="Quit" type="Button" parent="CanvasLayer/PauseContainer" unique_id=1950898794]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+text = "Quit"
 
 [node name="BlockGroup" type="Node" parent="." unique_id=658036731]
 
@@ -2799,3 +2884,10 @@ transform = Transform3D(0.83061546, 0, -0.5568465, 0, 1, 0, 0.5568465, 0, 0.8306
 
 [node name="Block7" parent="Block-" unique_id=1454199344 instance=ExtResource("8_gee14")]
 transform = Transform3D(0.83061546, 0, -0.5568465, 0, 1, 0, 0.5568465, 0, 0.83061546, 2.6390429, 11.268796, -2.8666863)
+
+[node name="Sky" type="Node3D" parent="." unique_id=1751759346]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Sky" unique_id=2118491204]
+environment = SubResource("Environment_a0ttg")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Sky" unique_id=795915832]
