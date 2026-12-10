@@ -14,14 +14,14 @@ var _last_collision_time: Dictionary = {}
 func _ready() -> void:
 	_music_player = AudioStreamPlayer.new()
 	_music_player.name = "BackgroundMusic"
-	_music_player.volume_db = -17.0
+	_music_player.volume_db = -8.0
 	add_child(_music_player)
 	_music_player.stream = _make_music()
 
 	for index in range(SFX_PLAYER_COUNT):
 		var player := AudioStreamPlayer3D.new()
 		player.name = "SfxPlayer%d" % index
-		player.volume_db = -8.0
+		player.volume_db = -10.0
 		player.max_distance = 55.0
 		add_child(player)
 		_sfx_players.append(player)
