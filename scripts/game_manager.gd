@@ -32,6 +32,7 @@ var final_projectiles_used := 0
 var final_stars := 0
 
 func _ready() -> void:
+	AudioManager.start_music()
 	state = State.PLAYING
 	out_of_ammo = false
 	out_of_ammo_elapsed = 0.0
@@ -101,6 +102,7 @@ func _on_save_score_button_pressed() -> void:
 	save_score_button.disabled = true
 
 func _on_main_menu_button_pressed() -> void:
+	AudioManager.stop_music()
 	var error := get_tree().change_scene_to_file("res://scenes/menu.tscn")
 	if error != OK:
 		push_error("Could not return to the main menu: " + error_string(error))

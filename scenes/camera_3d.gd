@@ -52,6 +52,7 @@ func fire():
 	
 	#spawn from "gun" position (cam)
 	p.global_position = global_position + Vector3(0 ,0.75 ,0)
+	AudioManager.play_sfx("shot", global_position)
 	
 	var center := get_viewport().get_visible_rect().size / 2.0
 	var direction := project_ray_normal(center)
@@ -132,6 +133,7 @@ func _on_pause_restart_pressed() -> void:
 func _on_pause_main_menu_pressed() -> void:
 	is_paused = false
 	timer.paused = false
+	AudioManager.stop_music()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var error := get_tree().change_scene_to_file("res://scenes/menu.tscn")
 	if error != OK:

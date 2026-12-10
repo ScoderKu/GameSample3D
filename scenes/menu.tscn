@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dw0y262f7qhdm"]
 
 [ext_resource type="Script" uid="uid://c2ekvcwmjwwb6" path="res://scripts/menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bg03pflljft0" path="res://assets/images/menu.png" id="2_vjb58"]
 
 [node name="MainMenu" type="Control" unique_id=1171613359]
 layout_mode = 3
@@ -21,6 +22,11 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.035, 0.055, 0.09, 1)
 
+[node name="Menu" type="Sprite2D" parent="Background" unique_id=1724168283]
+position = Vector2(578, 326)
+scale = Vector2(0.4170891, 0.40073976)
+texture = ExtResource("2_vjb58")
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=730048277]
 layout_mode = 1
 anchors_preset = 15
@@ -37,7 +43,8 @@ theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="CenterContainer/MenuPanel" unique_id=1409334935]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.86, 0.96, 1)
+theme_override_colors/font_color = Color(0.8980392, 0.105882354, 0.26666668, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.08627451, 0.7254902, 0)
 theme_override_font_sizes/font_size = 44
 text = "BLOCK BLASTER"
 horizontal_alignment = 1
@@ -101,7 +108,7 @@ theme_override_constants/separation = 18
 
 [node name="ScoresTitle" type="Label" parent="ScoresCenter/ScoresPanel" unique_id=498040957]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.86, 0.96, 1)
+theme_override_colors/font_color = Color(1, 0.03529412, 0.2, 1)
 theme_override_font_sizes/font_size = 36
 text = "HIGH SCORES"
 horizontal_alignment = 1
@@ -113,6 +120,8 @@ theme_override_constants/separation = 12
 [node name="ScoresDifficultyLabel" type="Label" parent="ScoresCenter/ScoresPanel/ScoresDifficultyRow" unique_id=1364277133]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.22745098, 0)
 text = "Leaderboard"
 vertical_alignment = 1
 
@@ -124,6 +133,7 @@ size_flags_horizontal = 3
 
 [node name="Title" type="Label" parent="ScoresCenter/ScoresPanel" unique_id=1025341579]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4891768, 0.061702095, 1)
 theme_override_font_sizes/font_size = 17
 text = "Name	| Time | Used projectiles	| Star"
 horizontal_alignment = 1
@@ -132,7 +142,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 260)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.93, 0.98, 1)
+theme_override_colors/font_color = Color(0.09019608, 0.09411765, 0.7137255, 1)
 theme_override_font_sizes/font_size = 18
 text = "No saved scores yet."
 horizontal_alignment = 1
