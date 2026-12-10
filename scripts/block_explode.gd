@@ -35,6 +35,7 @@ func has_fallen() -> bool:
 
 func explode() -> void:
 	has_exploded = true
+	AudioManager.play_sfx("explosion", global_position)
 	
 	# explode effect
 	if explosion_scene:

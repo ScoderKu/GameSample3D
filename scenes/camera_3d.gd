@@ -1,19 +1,27 @@
 extends Camera3D
 
 var projectile = preload("res://scenes/projectile.tscn")
-const max_projectile = 10
-var current_projectile = max_projectile
+var current_projectile := 0
+var max_projectile = GameData.get_projectile_count()
 @onready var projectile_label: Label = %ProjectileLabel
 @onready var game_manager: GameManager = get_node("../../GameManager")
 @onready var force_label: Label = %ForceLevel
+@onready var pause_container: VBoxContainer = %PauseContainer
+
+var is_paused := false
 
 @export var mouse_sensitivity: float = 0.002
 var force_level: int = 100
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	projectile_label.text = "Projectile: " + str(max_projectile)
+	current_projectile = max_projectile
+	projectile_label.text = "Projectile: " + str(current_projectile)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	pause_container.hide()
+	%Restart.pressed.connect(_on_pause_restart_pressed)
+	%MainMenu2.pressed.connect(_on_pause_main_menu_pressed)
+	%Quit.pressed.connect(_on_pause_quit_pressed)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -44,6 +52,7 @@ func fire():
 	
 	#spawn from "gun" position (cam)
 	p.global_position = global_position + Vector3(0 ,0.75 ,0)
+	AudioManager.play_sfx("shot", global_position)
 	
 	var center := get_viewport().get_visible_rect().size / 2.0
 	var direction := project_ray_normal(center)
@@ -63,14 +72,12 @@ var pitch := 0.0
 @onready var timer: Timer = $"../../CanvasLayer/Timer/Timer"
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		timer.paused = true
+	if event.is_action_pressed("ui_cancel") and game_manager.is_playing() and not is_paused:
+		_pause_game()
 		
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			timer.paused = false
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and is_paused:
+			_resume_game()
 		
 		if event.pressed:
 			if event.is_action_pressed("force_up"):
@@ -102,6 +109,38 @@ func _input(event: InputEvent) -> void:
 
 		elif event.is_action_pressed("camera_zoom"): zoom(-zoom_speed)
 		elif event.is_action_pressed("cam_zoom_out"): zoom(zoom_speed)
+
+func _pause_game() -> void:
+	is_paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	timer.paused = true
+	pause_container.show()
+
+func _resume_game() -> void:
+	is_paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	timer.paused = false
+	pause_container.hide()
+
+func _on_pause_restart_pressed() -> void:
+	is_paused = false
+	timer.paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var error := get_tree().reload_current_scene()
+	if error != OK:
+		push_error("Could not restart the game: " + error_string(error))
+
+func _on_pause_main_menu_pressed() -> void:
+	is_paused = false
+	timer.paused = false
+	AudioManager.stop_music()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var error := get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	if error != OK:
+		push_error("Could not return to the main menu: " + error_string(error))
+
+func _on_pause_quit_pressed() -> void:
+	get_tree().quit()
 	
 func zoom(amount:float):
 	position.z = clamp(position.z + amount, zoom_min, zoom_max)

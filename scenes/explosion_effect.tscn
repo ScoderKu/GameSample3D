@@ -2,43 +2,57 @@
 
 [ext_resource type="Script" uid="uid://dcj4jcsdhva55" path="res://scripts/gpu_particles_3d.gd" id="1_7i385"]
 
+[sub_resource type="Gradient" id="Gradient_7i385"]
+offsets = PackedFloat32Array(0.113074206, 0.42402828, 0.8374558)
+colors = PackedColorArray(0.9835095, 0.9830772, 0.8722695, 1, 0.8980392, 0.043137256, 0, 1, 0.32915837, 0.3291584, 0.3291584, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ojgcc"]
+gradient = SubResource("Gradient_7i385")
+
+[sub_resource type="Curve" id="Curve_0gbiy"]
+_data = [Vector2(0.006230533, 0.9950249), 0.0, 0.0, 0, 0, Vector2(0.97507787, 0.03482592), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_cgrg5"]
+curve = SubResource("Curve_0gbiy")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7i385"]
 direction = Vector3(0, 1, 0)
 spread = 180.0
-initial_velocity_min = 4.0
-initial_velocity_max = 9.0
-gravity = Vector3(0, -3, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 2, 0)
 linear_accel_min = 4.1699977
 linear_accel_max = 8.329998
 radial_accel_min = 4.1699977
 radial_accel_max = 10.419997
-scale_min = 0.099999994
-scale_max = 0.7
+damping_min = 10.0
+damping_max = 20.0
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_cgrg5")
 color = Color(0.9875279, 0.6694966, 0.44612187, 1)
+color_ramp = SubResource("GradientTexture1D_ojgcc")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gee14"]
-albedo_color = Color(0.9999998, 0.13776284, 0.046634763, 1)
-metallic = 0.14
-metallic_specular = 0.82
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kvpfn"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.99535555, 0.5782179, 0.6599675, 1)
 emission_enabled = true
 
-[sub_resource type="SphereMesh" id="SphereMesh_gee14"]
-material = SubResource("StandardMaterial3D_gee14")
-radius = 2.0
-height = 4.0
-radial_segments = 128
-rings = 64
+[sub_resource type="SphereMesh" id="SphereMesh_vtaks"]
+material = SubResource("StandardMaterial3D_kvpfn")
 
 [sub_resource type="Skin" id="Skin_f8t6r"]
 
 [node name="ExplosionEffect" type="GPUParticles3D" unique_id=129492642]
 emitting = false
 amount = 100
-lifetime = 2.0
 one_shot = true
 explosiveness = 1.0
+randomness = 0.45
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_7i385")
-draw_pass_1 = SubResource("SphereMesh_gee14")
+draw_pass_1 = SubResource("SphereMesh_vtaks")
 draw_skin = SubResource("Skin_f8t6r")
 script = ExtResource("1_7i385")
