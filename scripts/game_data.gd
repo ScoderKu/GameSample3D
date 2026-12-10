@@ -1,6 +1,8 @@
 extends Node
 
-const SCORES_PATH := "user://high_scores.json"
+const SAVE_DIR := "user://users"
+const SCORES_PATH := SAVE_DIR + "/high_scores.json"
+
 const DIFFICULTIES := ["Hard", "Normal", "Easy"]
 const DIFFICULTY_MULTIPLIERS: Array[float] = [1.0, 1.5, 2.0]
 const HARD_TIME_LIMIT_SECONDS := 60.0
@@ -8,6 +10,15 @@ const HARD_PROJECTILE_COUNT := 10
 
 var difficulty_index := 0
 
+func _ready() -> void:
+	check_save_dir()
+	print(ProjectSettings.globalize_path(SCORES_PATH))
+
+func check_save_dir() -> void:
+	if not DirAccess.dir_exists_absolute(SAVE_DIR):
+		DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	return
+	
 func set_difficulty(index: int) -> void:
 	difficulty_index = clampi(index, 0, DIFFICULTIES.size() - 1)
 

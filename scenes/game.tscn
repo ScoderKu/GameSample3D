@@ -2871,19 +2871,19 @@ transform = Transform3D(0.75733, 0, -0.65303236, 0, 1, 0, 0.65303236, 0, 0.75733
 
 [node name="BlockExplode2" parent="BlockEXplode" unique_id=2008328508 instance=ExtResource("6_p57ef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53759766, 3.9756374, -1.0636153)
+fail_slide = 1.5
 score = 10
 explosion_scene = ExtResource("6_gee14")
 explosion_radius = 10
 explosion_force = 25
-fail_slide = 1.5
 
 [node name="BlockExplode4" parent="BlockEXplode" unique_id=204357698 instance=ExtResource("6_p57ef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013590097, 4.0442963, -5.50082)
+fail_slide = 1.5
 score = 10
 explosion_scene = ExtResource("6_gee14")
 explosion_radius = 10
 explosion_force = 25
-fail_slide = 1.5
 
 [node name="Block-" type="Node" parent="." unique_id=1147688519]
 
