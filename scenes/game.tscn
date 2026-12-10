@@ -2903,5 +2903,3 @@ transform = Transform3D(0.83061546, 0, -0.5568465, 0, 1, 0, 0.5568465, 0, 0.8306
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Sky" unique_id=2118491204]
 environment = SubResource("Environment_a0ttg")
-
-[node name="CPUParticles3D" type="CPUParticles3D" parent="Sky" unique_id=795915832]
