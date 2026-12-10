@@ -122,6 +122,12 @@ custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="Title" type="Label" parent="ScoresCenter/ScoresPanel" unique_id=1025341579]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Name	| Time | Used projectiles	| Star"
+horizontal_alignment = 1
+
 [node name="ScoresLabel" type="Label" parent="ScoresCenter/ScoresPanel" unique_id=948747702]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 260)
@@ -129,17 +135,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.93, 0.98, 1)
 theme_override_font_sizes/font_size = 18
 text = "No saved scores yet."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Title" type="Label" parent="ScoresCenter/ScoresPanel/ScoresLabel" unique_id=1025341579]
-layout_mode = 0
-offset_left = 11.0
-offset_top = -13.0
-offset_right = 622.0
-offset_bottom = 24.0
-theme_override_font_sizes/font_size = 17
-text = "Name	| Time | Used projectiles	| Star"
 horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="ScoresCenter/ScoresPanel" unique_id=1758416515]

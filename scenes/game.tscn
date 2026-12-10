@@ -192,21 +192,24 @@ vertical_alignment = 1
 
 [node name="ForceLevel" type="Label" parent="CanvasLayer" unique_id=1518399539]
 unique_name_in_owner = true
-offset_left = 772.0
-offset_right = 965.0
-offset_bottom = 26.0
+offset_left = 573.0
+offset_right = 766.0
+offset_bottom = 35.0
 theme_override_colors/font_color = Color(0.017013451, 0.63671035, 0.7109617, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 25
 text = "Force Level: 100"
 
 [node name="ESC" type="Label" parent="CanvasLayer" unique_id=1250733570]
 unique_name_in_owner = true
-offset_left = 958.0
-offset_right = 1151.0
-offset_bottom = 26.0
+offset_left = 832.0
+offset_top = 1.0
+offset_right = 1149.0
+offset_bottom = 85.0
 theme_override_colors/font_color = Color(0.9237119, 0.9883788, 0.99983436, 1)
-theme_override_font_sizes/font_size = 18
-text = "\"ESC\" to Pause Game"
+theme_override_font_sizes/font_size = 16
+text = "\"ESC\" to Pause Game
+\"Ctrl + Mouse Scroll\" to zoom
+\"Shift + Mouse Scroll\" to adjust force"
 horizontal_alignment = 2
 
 [node name="PauseContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1388022150]
