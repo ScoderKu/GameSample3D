@@ -5,9 +5,9 @@ class_name GameManager
 @export var settle_time_to_lose := 0.75
 @export var max_last_shot_wait := 5.0
 
-enum State { PLAYING, WON, LOST }
+enum State { INTRO, PLAYING, WON, LOST }
 
-var state: State = State.PLAYING
+var state: State = State.INTRO
 var out_of_ammo := false
 var out_of_ammo_elapsed := 0.0
 var settled_elapsed := 0.0
@@ -33,7 +33,7 @@ var final_stars := 0
 
 func _ready() -> void:
 	AudioManager.start_music()
-	state = State.PLAYING
+	state = State.INTRO
 	out_of_ammo = false
 	out_of_ammo_elapsed = 0.0
 	settled_elapsed = 0.0
@@ -48,13 +48,16 @@ func _ready() -> void:
 	end_game_container.hide()
 	timer.stop()
 	timer.wait_time = GameData.get_time_limit()
-	timer.start()
 	restart_button.pressed.connect(_on_restart_button_pressed)
 	save_score_button.pressed.connect(_on_save_score_button_pressed)
 	%MainMenuButton.pressed.connect(_on_main_menu_button_pressed)
 	
 func is_playing() -> bool:
 	return state == State.PLAYING
+
+func start_gameplay() -> void:
+	state = State.PLAYING
+	timer.start()
 
 func begin_out_of_ammo_wait() -> void:
 	if is_playing():

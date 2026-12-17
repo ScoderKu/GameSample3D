@@ -17,14 +17,19 @@ var force_level: int = 100
 func _ready() -> void:
 	current_projectile = max_projectile
 	projectile_label.text = "Projectile: " + str(current_projectile)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	pause_container.hide()
 	%Restart.pressed.connect(_on_pause_restart_pressed)
 	%MainMenu2.pressed.connect(_on_pause_main_menu_pressed)
 	%Quit.pressed.connect(_on_pause_quit_pressed)
+	fov_default = fov
+	if game_manager.state == GameManager.State.INTRO:
+		play_intro()
+
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_update_camera_effects(delta)
 	if not game_manager.is_playing():
 		return
 
@@ -142,5 +147,82 @@ func _on_pause_main_menu_pressed() -> void:
 func _on_pause_quit_pressed() -> void:
 	get_tree().quit()
 	
-func zoom(amount:float):
-	position.z = clamp(position.z + amount, zoom_min, zoom_max)
+func zoom(amount: float) -> void:
+	base_fov = clampf(base_fov + amount * fov_zoom_step, fov_min, fov_max)
+
+	# ===================== FOV =====================
+@export var fov_min := 30.0
+@export var fov_max := 90.0
+@export var fov_zoom_step := 5.0
+@export var fov_kick_amount := 12.0
+@export var fov_kick_decay := 3.0
+
+var base_fov := 60.0          # FOV gốc do người chơi chỉnh (Ctrl + scroll)
+var fov_default := 60.0       # FOV mặc định của scene (lưu trong _ready)
+var fov_kick := 0.0           # FOV tăng tạm thời khi nổ
+
+func fov_kick_camera(strength: float) -> void:
+	fov_kick = maxf(fov_kick, strength * fov_kick_amount)
+
+# ===================== CAMERA SHAKE =====================
+@export var shake_decay := 3.5
+@export var shake_max_offset := 0.6
+
+var shake_intensity := 0.0
+var _shake_offset := Vector3.ZERO
+
+func shake_camera(intensity: float) -> void:
+	shake_intensity = clampf(maxf(shake_intensity, intensity), 0.0, 1.0)
+
+func _update_camera_effects(delta: float) -> void:
+	# FOV = FOV gốc + độ kick tạm thời (giảm dần theo thời gian)
+	fov = base_fov + fov_kick
+	fov_kick = maxf(0.0, fov_kick * (1.0 - fov_kick_decay * delta))
+
+	# Shake theo vị trí (offset) — KHÔNG dùng rotation để tránh xung đột với mouse-look
+	position -= _shake_offset
+	_shake_offset = Vector3.ZERO
+	if shake_intensity > 0.0:
+		shake_intensity = maxf(0.0, shake_intensity - shake_decay * delta)
+		var amp := shake_intensity * shake_max_offset
+		_shake_offset = Vector3(
+			randf_range(-amp, amp),
+			randf_range(-amp, amp),
+			randf_range(-amp, amp) * 0.5
+		)
+		position += _shake_offset
+
+# ===================== INTRO CAMERA =====================
+@export var intro_duration := 4.0
+
+var _intro_active := false
+var _intro_saved_position := Vector3.ZERO
+var _intro_saved_pivot_x := 0.0
+
+func play_intro() -> void:
+	_intro_active = true
+	var pivot := get_parent() as Node3D
+	_intro_saved_position = position
+	_intro_saved_pivot_x = pivot.rotation.x
+
+	# Đặt camera ở vị trí cao, nhìn toàn cảnh sân
+	base_fov = 75.0
+	fov = 75.0
+	position = Vector3(0.0, 20.0, 34.0)
+	pivot.rotation.x = deg_to_rad(-25.0)
+	game_manager.crosshair.hide()
+
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(pivot, "rotation:x", _intro_saved_pivot_x, intro_duration)
+	tween.parallel().tween_property(self, "position", _intro_saved_position, intro_duration)
+	tween.parallel().tween_property(self, "base_fov", fov_default, intro_duration)
+	tween.tween_callback(_finish_intro)
+
+func _finish_intro() -> void:
+	_intro_active = false
+	# Đồng bộ biến pitch với rotation thực tế để mouse-look không bị nhảy
+	pitch = (get_parent() as Node3D).rotation.x
+	game_manager.crosshair.show()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	game_manager.start_gameplay()

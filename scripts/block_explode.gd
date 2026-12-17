@@ -36,6 +36,13 @@ func has_fallen() -> bool:
 func explode() -> void:
 	has_exploded = true
 	AudioManager.play_sfx("explosion", global_position)
+	# Camera shake + FOV kick, cường độ giảm theo khoảng cách tới camera
+	var cam := get_tree().current_scene.get_node_or_null("CameraPivot/Camera3D")
+	if cam and cam.has_method("shake_camera"):
+		var dist := global_position.distance_to(cam.global_position)
+		var strength := clampf(explosion_radius * 2.0 / maxf(dist, 1.0), 0.1, 1.0)
+		cam.shake_camera(strength)
+		cam.fov_kick_camera(strength)
 	
 	# explode effect
 	if explosion_scene:
