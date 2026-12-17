@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0vuwa4oyebty"]
+
+[ext_resource type="PackedScene" uid="uid://leynegsf8w03" path="res://scenes/music.tscn" id="1_8qd8g"]
+[ext_resource type="Script" uid="uid://qqh2mxds7o77" path="res://scripts/audio_manager.gd" id="1_liach"]
+
+[node name="AudioManager" type="Node" unique_id=83506430]
+script = ExtResource("1_liach")
+
+[node name="Music" parent="." unique_id=1328783681 instance=ExtResource("1_8qd8g")]
+bus = &"Master"
+parameters/looping = true

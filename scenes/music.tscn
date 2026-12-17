@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://leynegsf8w03"]
+
+[ext_resource type="AudioStream" uid="uid://c04syi5sssnx0" path="res://assets/music/andriih-funny-funny-music-585934.mp3" id="1_05ggv"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=1328783681]
+stream = ExtResource("1_05ggv")
+autoplay = true
+bus = &"Music"

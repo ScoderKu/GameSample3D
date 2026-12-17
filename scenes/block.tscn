@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://02uiqp1atn6p"]
 
 [ext_resource type="Script" uid="uid://urgey241mi5o" path="res://scripts/block.gd" id="1_8r6n6"]
-[ext_resource type="ArrayMesh" uid="uid://dwwpei1yu7tlt" path="res://assets/models/cube.res" id="2_cgrg5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cube.res" id="2_cgrg5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a0ttg"]
 

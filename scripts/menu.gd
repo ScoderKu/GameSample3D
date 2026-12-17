@@ -8,6 +8,7 @@ extends Control
 
 func _ready() -> void:
 	AudioManager.start_music()
+
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for difficulty in GameData.DIFFICULTIES:
 		difficulty_option.add_item(difficulty)
